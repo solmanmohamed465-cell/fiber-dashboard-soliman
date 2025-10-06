@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiber Performance Dashboard – Soliman Wehiba</title>
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0f172a;
+  color: white;
+  margin: 0;
+  padding: 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e293b;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+header img {
+  width: 40px;
+  margin-right: 10px;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+canvas {
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header>
+  <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" alt="fiber logo">
+  <h1>Fiber Performance Dashboard – Soliman Wehiba</h1>
+</header>
+<div class="container">
+  <div class="grid">
+    <div class="card">Signal Strength: <b id="signal"></b> dBm</div>
+    <div class="card">Fiber Loss: <b id="loss"></b> dB</div>
+    <div class="card">Active Users: <b id="users"></b></div>
+    <div class="card">Data Rate: <b id="rate"></b> Gbps</div>
+  </div>
+  <div class="card">
+    <canvas id="fiberChart" height="120"></canvas>
+  </div>
+</div>
+<script>
+function random(min, max){return Math.random()*(max-min)+min;}
+function updateData(){
+  document.getElementById("signal").innerText = random(-30,-10).toFixed(2);
+  document.getElementById("loss").innerText = random(0.1,3).toFixed(2);
+  document.getElementById("users").innerText = Math.floor(random(100,1000));
+  document.getElementById("rate").innerText = random(1,10).toFixed(2);
+}
+updateData();
+setInterval(updateData, 2000);
+
+const ctx = document.getElementById('fiberChart');
+const fiberChart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: Array.from({length: 10}, (_,i)=>i+1),
+    datasets: [{
+      label: 'Fiber Signal (dBm)',
+      data: Array.from({length: 10}, ()=>random(-30,-10)),
+      borderColor: 'cyan',
+      tension: 0.3
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: { y: { beginAtZero: false } }
+  }
+});
+</script>
+</body>
+</html>
